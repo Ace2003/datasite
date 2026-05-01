@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-25岁年轻人就业收入数据分析报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>18-25岁年轻人就业收入数据分析报告</h1>
+        <p class="subtitle">国内外年轻人工作收入现状与趋势分析</p>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-value" id="totalDataCount">0</span>
+                <span class="stat-label">样本数量</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="avgIncome">¥0</span>
+                <span class="stat-label">平均月收入</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="employmentRate">0%</span>
+                <span class="stat-label">就业率</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="sideJobRate">0%</span>
+                <span class="stat-label">副业参与率</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="section-nav">
+        <button class="nav-btn active" data-section="overview">概览</button>
+        <button class="nav-btn" data-section="demographics">人口特征</button>
+        <button class="nav-btn" data-section="employment">就业分析</button>
+        <button class="nav-btn" data-section="income">收入分析</button>
+        <button class="nav-btn" data-section="sideJobs">副业与创业</button>
+        <button class="nav-btn" data-section="ai">AI应用</button>
+        <button class="nav-btn" data-section="dataTable">详细数据</button>
+    </nav>
+
+    <main>
+        <!-- 概览部分 -->
+        <section id="overview" class="section active">
+            <h2>数据概览</h2>
+            <div class="dashboard-grid">
+                <div class="chart-card">
+                    <h3>国内外数据分布</h3>
+                    <canvas id="regionChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>性别比例</h3>
+                    <canvas id="genderChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>学历分布</h3>
+                    <canvas id="educationChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>年龄分布</h3>
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 人口特征部分 -->
+        <section id="demographics" class="section">
+            <h2>人口特征分析</h2>
+            <div class="dashboard-grid">
+                <div class="chart-card large">
+                    <h3>地区分布</h3>
+                    <canvas id="regionDistributionChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>国内主要城市分布</h3>
+                    <canvas id="cityChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>国外主要国家分布</h3>
+                    <canvas id="countryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 就业分析部分 -->
+        <section id="employment" class="section">
+            <h2>就业分析</h2>
+            <div class="dashboard-grid">
+                <div class="chart-card large">
+                    <h3>行业分布</h3>
+                    <canvas id="industryChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>就业类型</h3>
+                    <canvas id="employmentTypeChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>就业趋势（2020-2025）</h3>
+                    <canvas id="employmentTrendChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>工作满意度</h3>
+                    <canvas id="jobSatisfactionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 收入分析部分 -->
+        <section id="income" class="section">
+            <h2>收入分析</h2>
+            <div class="dashboard-grid">
+                <div class="chart-card large">
+                    <h3>收入区间分布</h3>
+                    <canvas id="incomeRangeChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>国内外收入对比</h3>
+                    <canvas id="incomeCompareChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>不同学历收入对比</h3>
+                    <canvas id="educationIncomeChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>财产状况分布</h3>
+                    <canvas id="propertyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 副业与创业部分 -->
+        <section id="sideJobs" class="section">
+            <h2>副业与创业分析</h2>
+            <div class="dashboard-grid">
+                <div class="chart-card">
+                    <h3>副业参与情况</h3>
+                    <canvas id="sideJobChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>副业类型分布</h3>
+                    <canvas id="sideJobTypeChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>创业情况</h3>
+                    <canvas id="entrepreneurshipChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>创业领域分布</h3>
+                    <canvas id="startupFieldChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI应用部分 -->
+        <section id="ai" class="section">
+            <h2>AI工具使用与收入</h2>
+            <div class="dashboard-grid">
+                <div class="chart-card">
+                    <h3>AI工具使用率</h3>
+                    <canvas id="aiUsageChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>AI收入贡献</h3>
+                    <canvas id="aiIncomeChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>常用AI工具类型</h3>
+                    <canvas id="aiToolsChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>AI使用场景</h3>
+                    <canvas id="aiScenarioChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 详细数据表格部分 -->
+        <section id="dataTable" class="section">
+            <h2>详细数据表格</h2>
+            <div class="table-controls">
+                <input type="text" id="searchInput" placeholder="搜索...">
+                <select id="regionFilter">
+                    <option value="all">所有地区</option>
+                    <option value="国内">国内</option>
+                    <option value="国外">国外</option>
+                </select>
+                <select id="educationFilter">
+                    <option value="all">所有学历</option>
+                    <option value="高中及以下">高中及以下</option>
+                    <option value="大专">大专</option>
+                    <option value="本科">本科</option>
+                    <option value="硕士及以上">硕士及以上</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table id="dataTableMain">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>年龄</th>
+                            <th>性别</th>
+                            <th>地区</th>
+                            <th>城市/国家</th>
+                            <th>学历</th>
+                            <th>行业</th>
+                            <th>月收入</th>
+                            <th>是否有副业</th>
+                            <th>是否创业</th>
+                            <th>是否使用AI</th>
+                            <th>AI收入占比</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 数据将通过JavaScript填充 -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button id="prevPage">上一页</button>
+                <span id="pageInfo">第 1 页 / 共 1 页</span>
+                <button id="nextPage">下一页</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>数据来源：公开统计数据与调研报告 | 更新时间：2025年5月</p>
+        <p class="disclaimer">注：本报告数据基于公开统计信息聚合，仅供参考分析使用</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
