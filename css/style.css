@@ -176,6 +176,12 @@ main {
     font-weight: 600;
 }
 
+.chart-card canvas {
+    width: 100% !important;
+    height: 280px !important;
+    max-height: 280px;
+}
+
 .chart-container {
     position: relative;
     height: 300px;
