@@ -147,13 +147,18 @@ function initOverviewCharts() {
 function initDemographicsCharts() {
     console.log('初始化人口特征图表...');
     
-    if (typeof regionDistribution !== 'undefined') {
+    const regionData = typeof regionDistributionSorted !== 'undefined' ? regionDistributionSorted : regionDistribution;
+    
+    if (typeof regionData !== 'undefined' && Object.keys(regionData).length > 0) {
+        const topCities = Object.entries(regionData).slice(0, 12);
+        console.log('城市分布数据（前12）:', topCities);
+        
         createChart('regionDistributionChart', 'bar', {
-            labels: Object.keys(regionDistribution),
+            labels: topCities.map(([city, _]) => city),
             datasets: [{
                 label: '国内城市分布',
-                data: Object.values(regionDistribution),
-                backgroundColor: chartColors.colors.slice(0, Object.keys(regionDistribution).length),
+                data: topCities.map(([_, count]) => count),
+                backgroundColor: chartColors.colors.slice(0, topCities.length),
                 borderWidth: 0
             }]
         }, {
@@ -164,10 +169,11 @@ function initDemographicsCharts() {
             }
         });
 
+        const top6Cities = topCities.slice(0, 6);
         createChart('cityChart', 'polarArea', {
-            labels: Object.keys(regionDistribution).slice(0, 6),
+            labels: top6Cities.map(([city, _]) => city),
             datasets: [{
-                data: Object.values(regionDistribution).slice(0, 6),
+                data: top6Cities.map(([_, count]) => count),
                 backgroundColor: chartColors.colors.slice(0, 6),
                 borderWidth: 0
             }]

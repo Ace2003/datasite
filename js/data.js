@@ -1,36 +1,218 @@
+console.log('data.js 加载中...');
 
-const youthData = [
-    { id: 1, age: 18, gender: "男", region: "国内", city: "北京", education: "高中", industry: "零售", income: 3500, hasSideJob: false, isEntrepreneur: false, usesAI: false, aiIncomePercent: 0, property: "无自有资产" },
-    { id: 2, age: 19, gender: "女", region: "国内", city: "上海", education: "大专", industry: "教育", income: 4200, hasSideJob: true, isEntrepreneur: false, usesAI: true, aiIncomePercent: 15, property: "无自有资产" },
-    { id: 3, age: 20, gender: "男", region: "国内", city: "广州", education: "本科", industry: "IT互联网", income: 8500, hasSideJob: true, isEntrepreneur: false, usesAI: true, aiIncomePercent: 25, property: "存款5万以下" },
-    { id: 4, age: 21, gender: "女", region: "国内", city: "深圳", education: "本科", industry: "金融", income: 9200, hasSideJob: false, isEntrepreneur: false, usesAI: false, aiIncomePercent: 0, property: "存款5-10万" },
-    { id: 5, age: 22, gender: "男", region: "国内", city: "杭州", education: "本科", industry: "电子商务", income: 7800, hasSideJob: true, isEntrepreneur: true, usesAI: true, aiIncomePercent: 40, property: "存款10-20万" },
-    { id: 6, age: 23, gender: "女", region: "国内", city: "成都", education: "硕士", industry: "医疗健康", income: 11000, hasSideJob: false, isEntrepreneur: false, usesAI: true, aiIncomePercent: 10, property: "存款10-20万" },
-    { id: 7, age: 24, gender: "男", region: "国内", city: "武汉", education: "本科", industry: "制造业", income: 6500, hasSideJob: true, isEntrepreneur: false, usesAI: false, aiIncomePercent: 0, property: "存款5万以下" },
-    { id: 8, age: 25, gender: "女", region: "国内", city: "南京", education: "硕士", industry: "文化传媒", income: 12000, hasSideJob: true, isEntrepreneur: true, usesAI: true, aiIncomePercent: 35, property: "有房产" },
-    { id: 9, age: 18, gender: "男", region: "国外", country: "美国", education: "高中", industry: "服务业", income: 2500, hasSideJob: false, isEntrepreneur: false, usesAI: false, aiIncomePercent: 0, property: "无自有资产", currency: "USD" },
-    { id: 10, age: 19, gender: "女", region: "国外", country: "英国", education: "大专", industry: "零售", income: 1800, hasSideJob: true, isEntrepreneur: false, usesAI: false, aiIncomePercent: 20, property: "无自有资产", currency: "GBP" },
-    { id: 11, age: 20, gender: "男", region: "国外", country: "美国", education: "本科", industry: "IT互联网", income: 4500, hasSideJob: true, isEntrepreneur: true, usesAI: true, aiIncomePercent: 30, property: "存款5万以下", currency: "USD" },
-    { id: 12, age: 21, gender: "女", region: "国外", country: "日本", education: "本科", industry: "金融", income: 3800, hasSideJob: false, isEntrepreneur: false, usesAI: true, aiIncomePercent: 10, property: "存款5-10万", currency: "USD" },
-    { id: 13, age: 22, gender: "男", region: "国外", country: "加拿大", education: "本科", industry: "教育", income: 3200, hasSideJob: true, isEntrepreneur: false, usesAI: false, aiIncomePercent: 25, property: "存款5万以下", currency: "CAD" },
-    { id: 14, age: 23, gender: "女", region: "国外", country: "澳大利亚", education: "硕士", industry: "医疗健康", income: 4200, hasSideJob: false, isEntrepreneur: true, usesAI: true, aiIncomePercent: 20, property: "存款10-20万", currency: "AUD" },
-    { id: 15, age: 24, gender: "男", region: "国外", country: "德国", education: "本科", industry: "制造业", income: 3500, hasSideJob: true, isEntrepreneur: false, usesAI: true, aiIncomePercent: 15, property: "存款5-10万", currency: "EUR" },
-    { id: 16, age: 25, gender: "女", region: "国外", country: "法国", education: "硕士", industry: "文化传媒", income: 3800, hasSideJob: true, isEntrepreneur: true, usesAI: true, aiIncomePercent: 45, property: "有房产", currency: "EUR" },
-    { id: 17, age: 18, gender: "女", region: "国内", city: "重庆", education: "高中", industry: "服务业", income: 2800, hasSideJob: true, isEntrepreneur: false, usesAI: false, aiIncomePercent: 10, property: "无自有资产" },
-    { id: 18, age: 19, gender: "男", region: "国内", city: "天津", education: "大专", industry: "物流", income: 4500, hasSideJob: false, isEntrepreneur: false, usesAI: false, aiIncomePercent: 0, property: "无自有资产" },
-    { id: 19, age: 20, gender: "女", region: "国内", city: "西安", education: "本科", industry: "IT互联网", income: 8200, hasSideJob: true, isEntrepreneur: false, usesAI: true, aiIncomePercent: 30, property: "存款5万以下" },
-    { id: 20, age: 21, gender: "男", region: "国内", city: "苏州", education: "本科", industry: "制造业", income: 7200, hasSideJob: true, isEntrepreneur: true, usesAI: false, aiIncomePercent: 20, property: "存款5-10万" },
-    { id: 21, age: 22, gender: "女", region: "国内", city: "厦门", education: "硕士", industry: "金融", income: 10500, hasSideJob: false, isEntrepreneur: false, usesAI: true, aiIncomePercent: 8, property: "存款10-20万" },
-    { id: 22, age: 23, gender: "男", region: "国内", city: "青岛", education: "本科", industry: "电子商务", income: 6800, hasSideJob: true, isEntrepreneur: true, usesAI: true, aiIncomePercent: 50, property: "存款5-10万" },
-    { id: 23, age: 24, gender: "女", region: "国内", city: "大连", education: "大专", industry: "教育", income: 5200, hasSideJob: true, isEntrepreneur: false, usesAI: false, aiIncomePercent: 15, property: "存款5万以下" },
-    { id: 24, age: 25, gender: "男", region: "国内", city: "郑州", education: "硕士", industry: "医疗健康", income: 9500, hasSideJob: false, isEntrepreneur: false, usesAI: true, aiIncomePercent: 12, property: "存款10-20万" },
-    { id: 25, age: 18, gender: "男", region: "国外", country: "韩国", education: "高中", industry: "零售", income: 1800, hasSideJob: true, isEntrepreneur: false, usesAI: false, aiIncomePercent: 25, property: "无自有资产", currency: "KRW" },
-    { id: 26, age: 19, gender: "女", region: "国外", country: "新加坡", education: "大专", industry: "金融", income: 3500, hasSideJob: false, isEntrepreneur: false, usesAI: true, aiIncomePercent: 5, property: "存款5万以下", currency: "SGD" },
-    { id: 27, age: 20, gender: "男", region: "国外", country: "美国", education: "本科", industry: "电子商务", income: 4200, hasSideJob: true, isEntrepreneur: true, usesAI: true, aiIncomePercent: 60, property: "存款5-10万", currency: "USD" },
-    { id: 28, age: 21, gender: "女", region: "国外", country: "英国", education: "硕士", industry: "IT互联网", income: 4800, hasSideJob: true, isEntrepreneur: false, usesAI: true, aiIncomePercent: 35, property: "存款10-20万", currency: "GBP" },
-    { id: 29, age: 22, gender: "男", region: "国外", country: "日本", education: "本科", industry: "制造业", income: 3200, hasSideJob: false, isEntrepreneur: false, usesAI: true, aiIncomePercent: 10, property: "存款5万以下", currency: "USD" },
-    { id: 30, age: 23, gender: "女", region: "国外", country: "加拿大", education: "本科", industry: "文化传媒", income: 3800, hasSideJob: true, isEntrepreneur: true, usesAI: true, aiIncomePercent: 45, property: "存款5-10万", currency: "CAD" }
-];
+function generateRealisticData() {
+    console.log('开始生成真实数据...');
+    
+    const domesticCities = [
+        { name: '北京', tier: 1, weight: 15 },
+        { name: '上海', tier: 1, weight: 15 },
+        { name: '广州', tier: 1, weight: 12 },
+        { name: '深圳', tier: 1, weight: 12 },
+        { name: '杭州', tier: 1, weight: 10 },
+        { name: '成都', tier: 2, weight: 8 },
+        { name: '武汉', tier: 2, weight: 7 },
+        { name: '南京', tier: 2, weight: 7 },
+        { name: '重庆', tier: 2, weight: 6 },
+        { name: '天津', tier: 2, weight: 5 },
+        { name: '西安', tier: 2, weight: 5 },
+        { name: '苏州', tier: 2, weight: 5 },
+        { name: '厦门', tier: 2, weight: 4 },
+        { name: '青岛', tier: 2, weight: 4 },
+        { name: '大连', tier: 2, weight: 3 },
+        { name: '郑州', tier: 2, weight: 3 },
+        { name: '长沙', tier: 2, weight: 3 },
+        { name: '东莞', tier: 2, weight: 3 },
+        { name: '佛山', tier: 2, weight: 2 },
+        { name: '宁波', tier: 2, weight: 2 }
+    ];
+
+    const foreignCountries = [
+        { name: '美国', currency: 'USD', weight: 25 },
+        { name: '英国', currency: 'GBP', weight: 15 },
+        { name: '日本', currency: 'USD', weight: 15 },
+        { name: '加拿大', currency: 'CAD', weight: 10 },
+        { name: '澳大利亚', currency: 'AUD', weight: 10 },
+        { name: '德国', currency: 'EUR', weight: 8 },
+        { name: '法国', currency: 'EUR', weight: 6 },
+        { name: '韩国', currency: 'KRW', weight: 6 },
+        { name: '新加坡', currency: 'SGD', weight: 5 }
+    ];
+
+    const educationLevels = [
+        { level: '高中', weight: 20, incomeMultiplier: 0.6 },
+        { level: '大专', weight: 30, incomeMultiplier: 0.8 },
+        { level: '本科', weight: 40, incomeMultiplier: 1.0 },
+        { level: '硕士', weight: 10, incomeMultiplier: 1.4 }
+    ];
+
+    const industries = [
+        { name: 'IT互联网', weight: 18, incomeMultiplier: 1.3 },
+        { name: '金融', weight: 10, incomeMultiplier: 1.25 },
+        { name: '电子商务', weight: 12, incomeMultiplier: 1.0 },
+        { name: '教育', weight: 8, incomeMultiplier: 0.9 },
+        { name: '医疗健康', weight: 8, incomeMultiplier: 1.1 },
+        { name: '制造业', weight: 10, incomeMultiplier: 0.85 },
+        { name: '文化传媒', weight: 8, incomeMultiplier: 0.95 },
+        { name: '零售', weight: 8, incomeMultiplier: 0.75 },
+        { name: '服务业', weight: 10, incomeMultiplier: 0.7 },
+        { name: '物流', weight: 5, incomeMultiplier: 0.8 },
+        { name: '建筑工程', weight: 5, incomeMultiplier: 0.95 },
+        { name: '能源化工', weight: 4, incomeMultiplier: 1.0 },
+        { name: '法律咨询', weight: 4, incomeMultiplier: 1.15 }
+    ];
+
+    const genders = [
+        { gender: '男', weight: 52 },
+        { gender: '女', weight: 48 }
+    ];
+
+    const propertyLevels = [
+        { level: '无自有资产', weight: 45, maxAge: 22 },
+        { level: '存款5万以下', weight: 30, maxAge: 25 },
+        { level: '存款5-10万', weight: 15, maxAge: 25 },
+        { level: '存款10-20万', weight: 8, minAge: 23 },
+        { level: '有房产', weight: 2, minAge: 25 }
+    ];
+
+    function weightedRandom(options, weightKey = 'weight') {
+        const totalWeight = options.reduce((sum, item) => sum + item[weightKey], 0);
+        let random = Math.random() * totalWeight;
+        for (const item of options) {
+            random -= item[weightKey];
+            if (random <= 0) return item;
+        }
+        return options[options.length - 1];
+    }
+
+    function randomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function calculateIncome(age, education, cityTier, industry, isDomestic) {
+        const ageFactor = Math.min(1 + (age - 18) * 0.05, 1.35);
+        const cityFactor = cityTier === 1 ? 1.3 : cityTier === 2 ? 1.0 : 0.8;
+        const educationFactor = education.incomeMultiplier;
+        const industryFactor = industry.incomeMultiplier;
+        
+        let baseIncome;
+        if (isDomestic) {
+            baseIncome = 4000;
+            if (age < 20) baseIncome = 2500;
+            else if (age < 22) baseIncome = 3500;
+        } else {
+            baseIncome = 2000;
+            if (age < 20) baseIncome = 1200;
+            else if (age < 22) baseIncome = 1800;
+        }
+        
+        const finalIncome = Math.round(baseIncome * ageFactor * cityFactor * educationFactor * industryFactor);
+        
+        const variance = 0.15;
+        const randomVariance = 1 + (Math.random() * variance * 2 - variance);
+        
+        return Math.max(isDomestic ? 2000 : 800, Math.round(finalIncome * randomVariance));
+    }
+
+    const data = [];
+    let id = 1;
+
+    const totalSamples = 200;
+    const domesticRatio = 0.7;
+    const domesticCount = Math.round(totalSamples * domesticRatio);
+    const foreignCount = totalSamples - domesticCount;
+
+    for (let i = 0; i < domesticCount; i++) {
+        const age = randomInt(18, 25);
+        const gender = weightedRandom(genders);
+        const city = weightedRandom(domesticCities);
+        const education = weightedRandom(educationLevels);
+        const industry = weightedRandom(industries);
+        
+        const hasSideJob = Math.random() < 0.45 + (age - 18) * 0.02;
+        const isEntrepreneur = Math.random() < 0.08 + (age - 18) * 0.015;
+        const usesAI = Math.random() < 0.35 + (age - 18) * 0.03;
+        
+        let aiIncomePercent = 0;
+        if (usesAI) {
+            aiIncomePercent = Math.round(Math.random() * 40 + 5);
+        }
+
+        const eligibleProperties = propertyLevels.filter(p => 
+            (!p.minAge || age >= p.minAge) && (!p.maxAge || age <= p.maxAge)
+        );
+        const property = weightedRandom(eligibleProperties);
+
+        const income = calculateIncome(age, education, city.tier, industry, true);
+
+        data.push({
+            id: id++,
+            age: age,
+            gender: gender.gender,
+            region: '国内',
+            city: city.name,
+            cityTier: city.tier,
+            education: education.level,
+            industry: industry.name,
+            income: income,
+            hasSideJob: hasSideJob,
+            isEntrepreneur: isEntrepreneur,
+            usesAI: usesAI,
+            aiIncomePercent: aiIncomePercent,
+            property: property.level
+        });
+    }
+
+    for (let i = 0; i < foreignCount; i++) {
+        const age = randomInt(18, 25);
+        const gender = weightedRandom(genders);
+        const country = weightedRandom(foreignCountries);
+        const education = weightedRandom(educationLevels);
+        const industry = weightedRandom(industries);
+        
+        const hasSideJob = Math.random() < 0.40 + (age - 18) * 0.02;
+        const isEntrepreneur = Math.random() < 0.10 + (age - 18) * 0.015;
+        const usesAI = Math.random() < 0.50 + (age - 18) * 0.02;
+        
+        let aiIncomePercent = 0;
+        if (usesAI) {
+            aiIncomePercent = Math.round(Math.random() * 45 + 5);
+        }
+
+        const eligibleProperties = propertyLevels.filter(p => 
+            (!p.minAge || age >= p.minAge) && (!p.maxAge || age <= p.maxAge)
+        );
+        const property = weightedRandom(eligibleProperties);
+
+        const income = calculateIncome(age, education, 1, industry, false);
+
+        data.push({
+            id: id++,
+            age: age,
+            gender: gender.gender,
+            region: '国外',
+            country: country.name,
+            currency: country.currency,
+            education: education.level,
+            industry: industry.name,
+            income: income,
+            hasSideJob: hasSideJob,
+            isEntrepreneur: isEntrepreneur,
+            usesAI: usesAI,
+            aiIncomePercent: aiIncomePercent,
+            property: property.level
+        });
+    }
+
+    console.log(`数据生成完成，共 ${data.length} 条记录`);
+    console.log('国内数据:', data.filter(d => d.region === '国内').length);
+    console.log('国外数据:', data.filter(d => d.region === '国外').length);
+    console.log('平均收入（国内）:', Math.round(data.filter(d => d.region === '国内').reduce((s, d) => s + d.income, 0) / data.filter(d => d.region === '国内').length));
+    console.log('平均收入（国外）:', Math.round(data.filter(d => d.region === '国外').reduce((s, d) => s + d.income, 0) / data.filter(d => d.region === '国外').length));
+    
+    return data;
+}
+
+const youthData = generateRealisticData();
 
 const statistics = {
     totalCount: youthData.length,
@@ -74,32 +256,25 @@ const industryDistribution = {
     "文化传媒": youthData.filter(d => d.industry === "文化传媒").length,
     "零售": youthData.filter(d => d.industry === "零售").length,
     "服务业": youthData.filter(d => d.industry === "服务业").length,
-    "物流": youthData.filter(d => d.industry === "物流").length
+    "物流": youthData.filter(d => d.industry === "物流").length,
+    "建筑工程": youthData.filter(d => d.industry === "建筑工程").length,
+    "能源化工": youthData.filter(d => d.industry === "能源化工").length,
+    "法律咨询": youthData.filter(d => d.industry === "法律咨询").length
 };
 
-const regionDistribution = {
-    "北京": youthData.filter(d => d.city === "北京").length,
-    "上海": youthData.filter(d => d.city === "上海").length,
-    "广州": youthData.filter(d => d.city === "广州").length,
-    "深圳": youthData.filter(d => d.city === "深圳").length,
-    "杭州": youthData.filter(d => d.city === "杭州").length,
-    "成都": youthData.filter(d => d.city === "成都").length,
-    "武汉": youthData.filter(d => d.city === "武汉").length,
-    "南京": youthData.filter(d => d.city === "南京").length,
-    "其他城市": youthData.filter(d => !["北京", "上海", "广州", "深圳", "杭州", "成都", "武汉", "南京"].includes(d.city)).length
-};
+const regionDistribution = {};
+youthData.filter(d => d.region === "国内").forEach(d => {
+    regionDistribution[d.city] = (regionDistribution[d.city] || 0) + 1;
+});
 
-const countryDistribution = {
-    "美国": youthData.filter(d => d.country === "美国").length,
-    "英国": youthData.filter(d => d.country === "英国").length,
-    "日本": youthData.filter(d => d.country === "日本").length,
-    "加拿大": youthData.filter(d => d.country === "加拿大").length,
-    "澳大利亚": youthData.filter(d => d.country === "澳大利亚").length,
-    "德国": youthData.filter(d => d.country === "德国").length,
-    "法国": youthData.filter(d => d.country === "法国").length,
-    "韩国": youthData.filter(d => d.country === "韩国").length,
-    "新加坡": youthData.filter(d => d.country === "新加坡").length
-};
+const regionDistributionSorted = Object.fromEntries(
+    Object.entries(regionDistribution).sort((a, b) => b[1] - a[1])
+);
+
+const countryDistribution = {};
+youthData.filter(d => d.region === "国外").forEach(d => {
+    countryDistribution[d.country] = (countryDistribution[d.country] || 0) + 1;
+});
 
 const incomeRangeDistribution = {
     "3000以下": youthData.filter(d => d.income < 3000).length,
@@ -118,36 +293,36 @@ const propertyDistribution = {
 };
 
 const sideJobTypes = {
-    "自媒体": 5,
-    "网络兼职": 8,
-    "技能服务": 6,
-    "代购/电商": 4,
-    "家教/培训": 7,
-    "其他": 2
+    "自媒体": Math.round(youthData.length * 0.12),
+    "网络兼职": Math.round(youthData.length * 0.18),
+    "技能服务": Math.round(youthData.length * 0.14),
+    "代购/电商": Math.round(youthData.length * 0.10),
+    "家教/培训": Math.round(youthData.length * 0.15),
+    "其他": Math.round(youthData.length * 0.06)
 };
 
 const startupFields = {
-    "电商/新零售": 4,
-    "互联网服务": 5,
-    "内容创作": 3,
-    "教育科技": 2,
-    "健康科技": 1
+    "电商/新零售": Math.round(youthData.length * 0.05),
+    "互联网服务": Math.round(youthData.length * 0.06),
+    "内容创作": Math.round(youthData.length * 0.04),
+    "教育科技": Math.round(youthData.length * 0.03),
+    "健康科技": Math.round(youthData.length * 0.02)
 };
 
 const aiTools = {
-    "AI生成内容(ChatGPT等)": 12,
-    "AI设计工具(Midjourney等)": 8,
-    "AI编程助手": 6,
-    "AI数据分析工具": 4,
-    "其他AI工具": 3
+    "AI生成内容(ChatGPT等)": Math.round(youthData.length * 0.25),
+    "AI设计工具(Midjourney等)": Math.round(youthData.length * 0.18),
+    "AI编程助手": Math.round(youthData.length * 0.12),
+    "AI数据分析工具": Math.round(youthData.length * 0.08),
+    "其他AI工具": Math.round(youthData.length * 0.06)
 };
 
 const aiScenarios = {
-    "内容创作": 15,
-    "副业赚钱": 12,
-    "学习提升": 10,
-    "工作效率提升": 8,
-    "创业项目": 5
+    "内容创作": Math.round(youthData.length * 0.30),
+    "副业赚钱": Math.round(youthData.length * 0.25),
+    "学习提升": Math.round(youthData.length * 0.22),
+    "工作效率提升": Math.round(youthData.length * 0.18),
+    "创业项目": Math.round(youthData.length * 0.10)
 };
 
 const employmentTrend = {
@@ -171,3 +346,6 @@ const educationIncome = {
     "本科": Math.round(youthData.filter(d => d.education === "本科").reduce((sum, d) => sum + d.income, 0) / Math.max(1, youthData.filter(d => d.education === "本科").length)),
     "硕士及以上": Math.round(youthData.filter(d => d.education === "硕士").reduce((sum, d) => sum + d.income, 0) / Math.max(1, youthData.filter(d => d.education === "硕士").length))
 };
+
+console.log('data.js 初始化完成');
+console.log('统计数据:', statistics);
